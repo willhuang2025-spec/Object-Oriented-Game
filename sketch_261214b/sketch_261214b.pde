@@ -3,8 +3,20 @@ boolean burn = false;
 boolean raw = true; 
 boolean gameOver = false;
 boolean win = false;
+KitchenUtensil oil;
 
-void setup(){size(400,400);}
+void setup(){size(400,400);
+PImage oilImage = loadImage("oil.png");
+oilImage.resize(30, 0);
+
+oil = new KitchenUtensil(50, 220, oilImage);
+
+
+
+
+
+
+}
 
 void stateCheck(){ 
 if(!burn && !raw){ win = true; } 
@@ -25,9 +37,21 @@ win = false;
 
 
 void draw() {
+  
+  
+  
+  if (!gameOver) {
+    background(#CBCBB7);
+
+    oil.update();
+    oil.display();
+  }
+  else {
+    gameOverScreen();
+  }
+  
  
- if (!gameOver){background(#CBCBB7);}
- else {gameOverScreen();}
+ 
 }
 
 
@@ -95,5 +119,20 @@ void mousePressed() {
         mouseY >= 220 && mouseY <= 270) {
       restartGame();
     }
+  }
+  
+  if (!gameOver && mouseButton == LEFT) {
+    oil.startDragging();
+  }
+}
+
+
+
+
+
+
+void mouseReleased() {
+  if (mouseButton == LEFT) {
+    oil.stopDragging();
   }
 }
