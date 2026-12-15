@@ -3,11 +3,21 @@ boolean burn = false;
 boolean raw = true; 
 boolean gameOver = false;
 boolean win = false;
+Steak steak;
 KitchenUtensil oil;
 Pan pan;
 
 void setup(){size(400,400);
+PImage rawImage = loadImage("steak_raw.png");
+PImage cookedImage = loadImage("steak_cooked.png");
 
+
+rawImage.resize(70, 0);
+cookedImage.resize(rawImage.width, rawImage.height);
+
+
+steak = new Steak(300, 50, rawImage,
+                  cookedImage);
 
 PImage oilImage = loadImage("oil.png");
 oilImage.resize(30,0);
@@ -32,6 +42,7 @@ gameOver = true;
 }
 
 void restartGame() {
+  steak.reset();
   pan.hasOil = false;
 burn = false;
 raw = true; 
@@ -44,6 +55,7 @@ win = false;
 
 
 void draw() {
+
   if (!gameOver) {
     background(#CBCBB7);
 
@@ -51,6 +63,9 @@ void draw() {
 
     oil.update();
     oil.display();
+    
+    steak.update();
+steak.display();
   }
   else {
     gameOverScreen();
@@ -116,15 +131,27 @@ void keyPressed() {
 
 
 void mousePressed() {
-  if (gameOver) {
-    if (mouseX >= 120 && mouseX <= 280 &&
-        mouseY >= 220 && mouseY <= 270) {
-      restartGame();
+
+  if (mouseButton == LEFT) {
+
+    if (gameOver) {
+
+      if (mouseX > 120 && mouseX < 280 &&
+          mouseY > 220 && mouseY < 270) {
+
+        restartGame();
+      }
+
+    } else {
+
+      if (steak.cooking) {
+        steak.submit();
+        return;
+      }
+
+      oil.startDragging();
+      steak.startDragging();
     }
-  }
-  
-  if (!gameOver && mouseButton == LEFT) {
-    oil.startDragging();
   }
 }
 
@@ -133,7 +160,11 @@ void mousePressed() {
 
 
 
+
 void mouseReleased() {
+  if (!gameOver) {
+  steak.stopDragging();
+}
   if (mouseButton == LEFT) {
     oil.stopDragging();
   }
