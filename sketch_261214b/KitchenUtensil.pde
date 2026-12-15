@@ -10,6 +10,9 @@ PImage img;
 boolean shaking = false;
 boolean dragging = false;
 boolean returning = false;
+int shakeStartTime;
+int shakeDuration = 500;
+float shakeAmount = 5;
 
 
 
@@ -28,7 +31,12 @@ KitchenUtensil(float x, float y, PImage img) {
 
 
 void display() {
-  image(img, position.x, position.y);
+  if (shaking) {
+    image(img, position.x + random(-3, 3), position.y);
+  }
+  else {
+    image(img, position.x, position.y);
+  }
 }
 
 
@@ -50,7 +58,14 @@ void startDragging() {
 void stopDragging() {
   if (dragging) {
     dragging = false;
-    returning = true;
+
+    if (pan.isInside()) {
+      shaking = true;
+      shakeStartTime = millis();
+    }
+    else {
+      returning = true;
+    }
   }
 }
 
@@ -64,12 +79,13 @@ void update(){
     position.y = mouseY - img.height / 2.0;
   }
 
-  else if (returning) {
+  if (returning) {
 
     if (PVector.dist(position, originalPosition) <= returnSpeed) {
       position.set(originalPosition);
-      returning = false;
+      
       velocity.set(0, 0);
+      returning = false;
     }
     else {
       velocity = PVector.sub(originalPosition, position);
@@ -78,5 +94,16 @@ void update(){
       position.add(velocity);
     }
   }
+  
+  if (shaking) {
+  if (millis() - shakeStartTime >= 500) {
+    shaking = false;
+    pan.hasOil = true;
+    returning = true;
+  }
+}
+  
+  
+  
 }
 }

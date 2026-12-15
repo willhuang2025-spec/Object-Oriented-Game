@@ -4,15 +4,21 @@ boolean raw = true;
 boolean gameOver = false;
 boolean win = false;
 KitchenUtensil oil;
+Pan pan;
 
 void setup(){size(400,400);
+
+
 PImage oilImage = loadImage("oil.png");
-oilImage.resize(30, 0);
+oilImage.resize(30,0);
+oil = new KitchenUtensil(50,220,oilImage);
+PImage panImage = loadImage("pan.png");
+panImage.resize(180, 0);
 
-oil = new KitchenUtensil(50, 220, oilImage);
+PImage oiledImage = loadImage("pan_oiled.png");
+oiledImage.resize(180, 0);
 
-
-
+pan = new Pan(100,100,panImage,oiledImage,75);
 
 
 
@@ -26,6 +32,7 @@ gameOver = true;
 }
 
 void restartGame() {
+  pan.hasOil = false;
 burn = false;
 raw = true; 
 gameOver = false;
@@ -37,11 +44,10 @@ win = false;
 
 
 void draw() {
-  
-  
-  
   if (!gameOver) {
     background(#CBCBB7);
+
+    pan.display();
 
     oil.update();
     oil.display();
@@ -49,11 +55,7 @@ void draw() {
   else {
     gameOverScreen();
   }
-  
- 
- 
 }
-
 
 
 
